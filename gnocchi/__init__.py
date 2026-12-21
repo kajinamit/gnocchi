@@ -12,10 +12,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import multiprocessing
 import importlib.metadata
+
 
 try:
     __version__ = importlib.metadata.version('gnocchi')
 except importlib.metadata.PackageNotFoundError:
     # package is not installed
     pass
+
+
+multiprocessing.set_start_method('fork')
